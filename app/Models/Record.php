@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class Record extends Model
 {
-    //
+    protected $fillable = [
+        'name',
+        'email',
+        'phone_no',
+        'role',
+        'date_of_birth',
+        'interests',
+        'profile_image_link'
+    ];
+
+
 }

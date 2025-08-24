@@ -7,5 +7,5 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/create', [RecordController::class, 'create'])->name('record.create');
-Route::post('/create', [RecordController::class, 'store'])->name('record.store');
+Route::get('/record/create', [RecordController::class, 'create'])->name('record.create');
+Route::post('/record', [RecordController::class, 'store'])->name('record.store');
