@@ -1,0 +1,11 @@
+<?php
+
+use App\Http\Controllers\RecordController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/create', [RecordController::class, 'create'])->name('record.create');
+Route::post('/create', [RecordController::class, 'store'])->name('record.store');
