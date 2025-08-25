@@ -54,8 +54,9 @@
                 <span class="text-red-500">{{implode('<br>',$errors->get('interests'))}}</span>
 
                 <label class="label">Profile Image</label>
-                <input type="file" class="file-input"/>
-                <label class="label">Max size 2MB</label>
+                <input type="file" class="file-input" name="profile_image"/>
+                <label class="label text-xs">Max size 2MB</label>
+                <span class="text-red-500">{{implode($errors->get('profile_image'))}}</span>
 
                 <button class="btn btn-accent" type="submit">Submit</button>
             </fieldset>

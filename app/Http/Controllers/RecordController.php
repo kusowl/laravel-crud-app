@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Record;
 use Illuminate\Http\Request;
 
 class RecordController extends Controller
@@ -25,12 +26,16 @@ class RecordController extends Controller
               'gender' => 'required|string',
               'date_of_birth' => 'required|date',
               'interests' => 'required|array',
-              'profile_image_link' => 'string'
+              'profile_image' => 'required|file|mimes:jpg,png,jpeg|max:2048'
           ]
         );
+        // Store the file
+        $profile_image_link = $request->file('profile_image')->store();
         // Store
-
+        $validatedData['interests'] = implode(',', $validatedData['interests']);
+        $validatedData['profile_image_link'] = $profile_image_link;
+        Record::create($validatedData);
         // Redirect
-        ds($request);
+        return to_route('record.create');
     }
 }

@@ -18,7 +18,8 @@ return new class extends Migration {
             $table->enum('role', ['admin', 'editor', 'viewer']);
             $table->date('date_of_birth');
             $table->string('interests');
-            $table->string('profile_image_link');
+            $table->string('profile_image_link')->nullable();
+            $table->timestamps();
         });
     }
 
