@@ -1,6 +1,6 @@
 <x-layout>
     <div class="p-6">
-        <a href="{{route('record.create')}}" class="px-2 py-1 bg-accent text-accent-content rounded">Add Record</a>
+        <a href="{{route('record.create')}}" class="btn btn-accent btn-sm">Add Record</a>
         <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 mt-6">
             <table class="table">
                 <!-- head -->
@@ -43,7 +43,11 @@
                             <td>{{$record->interests}}</td>
                             <td>
                                 <a href="{{route('record.edit', $record->id)}}" class="btn btn-warning">Edit</a>
-                                <a href="{{route('record.edit', $record->id)}}" class="btn btn-error">Delete</a>
+                                <form action="{{route('record.destroy', $record->id)}}" method="POST" class="inline">
+                                    @csrf
+                                    @method('delete')
+                                    <button class="btn btn-error" type="submit">Delete</button>
+                                </form>
                             </td>
                         </tr>
 

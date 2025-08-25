@@ -12,3 +12,4 @@ Route::post('/record', [RecordController::class, 'store'])->name('record.store')
 Route::get('/record', [RecordController::class, 'index'])->name('record.index');
 Route::get('/record/{id}/edit', [RecordController::class, 'edit'])->name('record.edit');
 Route::patch('/record/{id}/', [RecordController::class, 'update'])->name('record.update');
+Route::delete('/record/{id}/', [RecordController::class, 'destroy'])->name('record.destroy');

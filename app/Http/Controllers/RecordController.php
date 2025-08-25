@@ -85,4 +85,10 @@ class RecordController extends Controller
         $filename = $file->getFilename();
         return $file->storeAs('uploads', $filename, 'public');
     }
+
+    public function destroy(string $id)
+    {
+        Record::find($id)->delete();
+        return to_route('record.index');
+    }
 }
