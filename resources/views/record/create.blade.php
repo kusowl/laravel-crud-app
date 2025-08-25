@@ -20,10 +20,9 @@
 
                 <label class="label">Role</label>
                 <select name="role" id="" class="p-3 text-gray-400 border border-gray-600 rounded-sm">
-                    <option > Select One</option>
+                    <option value="viewer">Viewer</option>
                     <option value="admin">Admin</option>
                     <option value="editor">Editor</option>
-                    <option value="viewer">Viewer</option>
                 </select>
                 <span class="text-red-500">{{implode($errors->get('role'))}}</span>
 

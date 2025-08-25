@@ -9,3 +9,4 @@ Route::get('/', function () {
 
 Route::get('/record/create', [RecordController::class, 'create'])->name('record.create');
 Route::post('/record', [RecordController::class, 'store'])->name('record.store');
+Route::get('/record', [RecordController::class, 'index'])->name('record.index');
