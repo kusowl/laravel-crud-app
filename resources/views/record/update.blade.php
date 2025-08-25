@@ -7,7 +7,7 @@
                 @csrf
                 @method('PATCH')
                 <div class="grid md:grid-cols-2 md:gap-10">
-                    <div class="w-xs space-y-2">
+                    <fieldset class="w-xs space-y-2">
                         <label class="label">Name</label>
                         <input type="text" class="input" placeholder="Enter name here..." name="name"
                                value="{{old('name',$record->name)}}"/>
@@ -54,9 +54,9 @@
                         </label>
                         <span class="text-red-500">{{implode($errors->get('gender'))}}</span>
 
-                    </div>
+                    </fieldset>
 
-                    <div class="w-xs space-y-2">
+                    <fieldset class="w-xs space-y-2">
 
                         <label class="label">Date of Birth</label>
                         <input type="date" class="input text-gray-400" name="date_of_birth"
@@ -87,7 +87,7 @@
                         <label class="label text-xs">Max size 2MB</label>
                         <span class="text-red-500">{{implode($errors->get('profile_image'))}}</span>
 
-                    </div>
+                    </fieldset>
                 </div>
 
                 <button class="btn btn-warning block" type="submit">Update</button>
