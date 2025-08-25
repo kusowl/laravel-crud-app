@@ -16,6 +16,7 @@ return new class extends Migration {
             $table->string('email');
             $table->integer('phone_no');
             $table->enum('role', ['admin', 'editor', 'viewer']);
+            $table->enum('gender', ['male', 'female', 'others']);
             $table->date('date_of_birth');
             $table->string('interests');
             $table->string('profile_image_link')->nullable();

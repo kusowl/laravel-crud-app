@@ -14,6 +14,7 @@
                     <th>Role</th>
                     <th>DOB</th>
                     <th>Interests</th>
+                    <th></th>
                 </tr>
                 </thead>
                 <tbody>
@@ -40,6 +41,10 @@
                             <td>{{$record->role}}</td>
                             <td>{{$record->date_of_birth}}</td>
                             <td>{{$record->interests}}</td>
+                            <td>
+                                <a href="{{route('record.edit', $record->id)}}" class="btn btn-warning">Edit</a>
+                                <a href="{{route('record.edit', $record->id)}}" class="btn btn-error">Delete</a>
+                            </td>
                         </tr>
 
                     @endforeach

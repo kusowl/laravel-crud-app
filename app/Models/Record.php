@@ -11,6 +11,7 @@ class Record extends Model
         'email',
         'phone_no',
         'role',
+        'gender',
         'date_of_birth',
         'interests',
         'profile_image_link'
