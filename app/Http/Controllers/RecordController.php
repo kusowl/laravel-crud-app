@@ -24,7 +24,7 @@ class RecordController extends Controller
 
         // Store the file
         if ($request->hasFile('profile_image')) {
-            $validatedData['profile_image_link'] = $this->uploadImage(
+            $validatedData['profile_image_link'] = Record::uploadImage(
                 $request->file('profile_image'));
         }
         // Format the checkboxes
@@ -47,7 +47,7 @@ class RecordController extends Controller
 
         // Check if user uploaded a new profile photo
         if ($request->hasFile('profile_image')) {
-            $validatedData['profile_image_link'] = $this->uploadImage(
+            $validatedData['profile_image_link'] = Record::uploadImage(
                 $request->file('profile_image'));
         }
 
@@ -78,12 +78,6 @@ class RecordController extends Controller
             ];
 
         return $request->validate($rules);
-    }
-
-    private function uploadImage($file)
-    {
-        $filename = $file->getFilename();
-        return $file->storeAs('uploads', $filename, 'public');
     }
 
     public function destroy(string $id)

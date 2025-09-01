@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Traits\FileUpload;
 use Illuminate\Database\Eloquent\Model;
 
 class Record extends Model
 {
+    use FileUpload;
     protected $fillable = [
         'name',
         'email',
@@ -16,6 +18,5 @@ class Record extends Model
         'interests',
         'profile_image_link'
     ];
-
 
 }
