@@ -15,5 +15,8 @@ Route::patch('/record/{id}/', [RecordController::class, 'update'])->name('record
 Route::delete('/record/{id}/', [RecordController::class, 'destroy'])->name('record.destroy');
 
 /* ------------------------------------- Auth ------------------------------ */
-Route::get('/register', [\App\Http\Controllers\AuthController::class, 'create'])->name('auth.register.create');
-Route::post('/register', [\App\Http\Controllers\AuthController::class, 'store'])->name('auth.register.store');
+Route::get('/register', [\App\Http\Controllers\RegisteredUserController::class, 'create'])->name('register');
+Route::post('/register', [\App\Http\Controllers\RegisteredUserController::class, 'store']);
+
+Route::get('/login', [\App\Http\Controllers\AuthenticatedSessionController::class, 'create'])->name('login');
+Route::post('/login', [\App\Http\Controllers\AuthenticatedSessionController::class, 'store']);

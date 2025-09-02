@@ -1,7 +1,6 @@
 <x-layout>
     <div class="flex items-center justify-center h-screen">
-        @php ds($errors) @endphp
-        <form enctype="multipart/form-data" method="post" action="{{route('auth.register.store')}}">
+        <form enctype="multipart/form-data" method="post" action="{{route('register')}}">
             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <legend class="fieldset-legend text-lg">Register an account !</legend>
                 @csrf

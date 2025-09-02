@@ -11,11 +11,12 @@ trait FileUpload
     public static function uploadImage(UploadedFile $file): false|string
     {
         $filename = $file->getFilename();
+
         return $file->storeAs('uploads', $filename, 'public');
     }
 
-    public static function deleteImage(String $filepath): Boolean
+    public static function deleteImage(string $filepath): Boolean
     {
-       return Storage::disk('public')->delete($filepath);
+        return Storage::disk('public')->delete($filepath);
     }
 }

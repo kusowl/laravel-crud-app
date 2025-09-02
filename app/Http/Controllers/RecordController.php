@@ -10,6 +10,7 @@ class RecordController extends Controller
     public function index()
     {
         $records = Record::all();
+
         return view('record.index', ['records' => $records]);
     }
 
@@ -31,6 +32,7 @@ class RecordController extends Controller
         $validatedData['interests'] = implode(',', $validatedData['interests']);
 
         Record::create($validatedData);
+
         return to_route('record.index');
     }
 
@@ -74,7 +76,7 @@ class RecordController extends Controller
                 'gender' => 'required|string',
                 'date_of_birth' => 'required|date',
                 'interests' => 'required|array',
-                'profile_image' => $image_rule.'file|mimes:jpg,png,jpeg|max:2048'
+                'profile_image' => $image_rule.'file|mimes:jpg,png,jpeg|max:2048',
             ];
 
         return $request->validate($rules);
@@ -83,6 +85,7 @@ class RecordController extends Controller
     public function destroy(string $id)
     {
         Record::find($id)->delete();
+
         return to_route('record.index');
     }
 }

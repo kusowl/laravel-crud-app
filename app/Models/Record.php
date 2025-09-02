@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Record extends Model
 {
     use FileUpload;
+
     protected $fillable = [
         'name',
         'email',
@@ -16,7 +17,6 @@ class Record extends Model
         'gender',
         'date_of_birth',
         'interests',
-        'profile_image_link'
+        'profile_image_link',
     ];
-
 }
