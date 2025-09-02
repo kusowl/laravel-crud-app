@@ -21,7 +21,7 @@ class RecordController extends Controller
 
     public function store(Request $request)
     {
-        $validatedData = $this->validate($request);
+        $validatedData = request()->validate($request);
 
         // Store the file
         if ($request->hasFile('profile_image')) {
@@ -45,7 +45,7 @@ class RecordController extends Controller
 
     public function update(Request $request, string $id)
     {
-        $validatedData = $this->validate($request, image_required: false);
+        $validatedData = request()->validate($request, image_required: false);
 
         // Check if user uploaded a new profile photo
         if ($request->hasFile('profile_image')) {
@@ -59,6 +59,13 @@ class RecordController extends Controller
         ds($validatedData);
         $record = Record::find($id);
         $record->update($validatedData);
+
+        return to_route('record.index');
+    }
+
+    public function destroy(string $id)
+    {
+        Record::find($id)->delete();
 
         return to_route('record.index');
     }
@@ -80,12 +87,5 @@ class RecordController extends Controller
             ];
 
         return $request->validate($rules);
-    }
-
-    public function destroy(string $id)
-    {
-        Record::find($id)->delete();
-
-        return to_route('record.index');
     }
 }

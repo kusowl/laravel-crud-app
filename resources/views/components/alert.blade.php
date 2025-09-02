@@ -17,10 +17,10 @@
     ];
 @endphp
 @props(['type' => '', 'message' => 'This is an example message'])
-<div role="alert" class="alert {{$alertVarients[$type]}}">
+<div role="alert" class="alert {{ $alertVarients[$type] }}">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 shrink-0 stroke-current" fill="none" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-              d="{{$iconVarients[$type] ?? '' }}"/>
+              d="{{ $iconVarients[$type] ?? '' }}"/>
     </svg>
-    <span>{{$message}}</span>
+    <span>{{ $message }}</span>
 </div>

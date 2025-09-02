@@ -7,6 +7,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="w-screen h-screen">
-{{$slot}}
+{{ $slot }}
 </body>
 </html>

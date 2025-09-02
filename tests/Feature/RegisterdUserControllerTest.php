@@ -7,14 +7,20 @@ use Tests\TestCase;
 
 class RegisterdUserControllerTest extends TestCase
 {
+    /**
+     * @test
+     */
     #[Test]
-    public function test_the_register_page_is_accessible()
+    public function the_register_page_is_accessible()
     {
         $this->get('/register')->assertStatus(200);
     }
 
+    /**
+     * @test
+     */
     #[Test]
-    public function test_the_create_method_returns_the_registration_view()
+    public function the_create_method_returns_the_registration_view()
     {
         $response = $this->get('/register');
         $response->assertStatus(200);
