@@ -1,0 +1,25 @@
+includes:
+    - ./vendor/nunomaduro/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+        - database/factories
+        - database/seeders
+        - config/
+        - routes/
+        - public/index.php
+        - resources/views/
+
+    level: 4
+
+    excludePaths:
+        - ./*_ide_helper.php
+        - database/migrations/*
+
+    checkFunctionNameCase: true
+    reportStaticMethodSignatures : true
+
+    # Stubs are dummy files that help PHPStan understand certain methods
+    # that are not defined in the source code, like magic methods.
+    # Ignore specific errors that you know are acceptable or are false positives.

@@ -4,7 +4,6 @@ namespace App\Traits;
 
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use phpDocumentor\Reflection\Types\Boolean;
 
 trait FileUpload
 {
@@ -15,7 +14,7 @@ trait FileUpload
         return $file->storeAs('uploads', $filename, 'public');
     }
 
-    public static function deleteImage(string $filepath): Boolean
+    public static function deleteImage(string $filepath): bool
     {
         return Storage::disk('public')->delete($filepath);
     }
