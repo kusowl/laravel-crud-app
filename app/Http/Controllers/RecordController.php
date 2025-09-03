@@ -4,14 +4,20 @@ namespace App\Http\Controllers;
 
 use App\Models\Record;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class RecordController extends Controller
 {
     public function index()
     {
-        $records = Record::all();
+        if (Auth::check()) {
+            $userName = Auth::user()->name;
+            $records = Record::all();
 
-        return view('record.index', ['records' => $records]);
+            return view('record.index', ['records' => $records, 'username' => $userName]);
+        } else {
+            return to_route('login');
+        }
     }
 
     public function create()
@@ -68,24 +74,5 @@ class RecordController extends Controller
         Record::find($id)->delete();
 
         return to_route('record.index');
-    }
-
-    private function validate(Request $request, $image_required = true): array
-    {
-        $image_rule = $image_required ? 'required|' : '';
-        $rules =
-            [
-                'name' => 'required|max:255',
-                'email' => 'required|email|max:255',
-                'phone_no' => 'required|integer|max_digits:15|min_digits:10',
-                'role' => 'required|string',
-                // TODO I want to add my own validation of role accepted values
-                'gender' => 'required|string',
-                'date_of_birth' => 'required|date',
-                'interests' => 'required|array',
-                'profile_image' => $image_rule.'file|mimes:jpg,png,jpeg|max:2048',
-            ];
-
-        return $request->validate($rules);
     }
 }

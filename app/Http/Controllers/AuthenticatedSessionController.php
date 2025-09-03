@@ -24,4 +24,13 @@ class AuthenticatedSessionController extends Controller
             'credentials_mismatch' => 'Email and Password does not match',
         ]);
     }
+
+    public function destroy(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return to_route('login');
+    }
 }

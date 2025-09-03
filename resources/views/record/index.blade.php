@@ -1,6 +1,20 @@
 <x-layout>
-    <div class="p-6">
-        <a href="{{ route('record.create') }}" class="btn btn-accent btn-sm">Add Record</a>
+    <div class="p-6 flex justify-between items-center">
+        <div>
+            <p>Welcome </p>
+            <p class="text-xl font-bold">{{ $username ?: 'Guest' }}</p>
+        </div>
+        <div class="flex gap-6">
+            <a href="{{ route('record.create') }}" class="btn btn-accent btn-sm">Add Record</a>
+            <form action="{{ route('logout') }}" method="post">
+                @method('delete')
+                @csrf
+                <button class="btn btn-error btn-sm" type="submit">Logout</button>
+            </form>
+        </div>
+
+    </div>
+    <div class="px-6">
         <div class="overflow-x-auto rounded-box border border-base-content/5 bg-base-100 mt-6">
             <table class="table">
                 <!-- head -->
@@ -31,7 +45,8 @@
                             <td>
                                 <div class="avatar">
                                     <div class="w-12 rounded">
-                                        <img src="{{ asset('storage/'.$record->profile_image_link) }}"/>
+                                        <img src="{{ asset('storage/'.$record->profile_image_link) }}"
+                                             alt="record profile picture"/>
                                     </div>
                                 </div>
                             </td>

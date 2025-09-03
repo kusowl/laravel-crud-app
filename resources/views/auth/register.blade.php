@@ -31,6 +31,8 @@
                     <span class="text-red-500">{{ implode($errors->get('profile_image')) }}</span>
                 </fieldset>
                 <button class="btn btn-accent" type="submit">Submit</button>
+                <p class="text-md mt-2">Have an Account ? <a class="hover:text-accent font-bold "
+                                                             href="{{ route('login') }}">Login Now !</a></p>
             </fieldset>
         </form>
     </div>

@@ -1,8 +1,8 @@
 <x-layout>
     <div class="flex items-center justify-center h-screen flex-col gap-10">
-       @if ($errors->hasAny('credentials_mismatch'))
-           <x-alert type="error" message="{{ implode($errors->get('credentials_mismatch')) }}"/>
-       @endif
+        @if ($errors->hasAny('credentials_mismatch'))
+            <x-alert type="error" message="{{ implode($errors->get('credentials_mismatch')) }}"/>
+        @endif
         <form enctype="multipart/form-data" method="post" action="{{ route('login') }}">
             <fieldset class="fieldset bg-base-200 border-base-300 rounded-box border p-4">
                 <legend class="fieldset-legend text-lg">Login Now !</legend>
@@ -21,6 +21,8 @@
 
                 </fieldset>
                 <button class="btn btn-accent" type="submit">Submit</button>
+                <p class="text-md mt-2">Need an Account ? <a class="hover:text-accent font-bold "
+                                                             href="{{ route('register') }}">Register Now !</a></p>
             </fieldset>
         </form>
     </div>
